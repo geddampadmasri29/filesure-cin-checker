@@ -1,0 +1,486 @@
+
+/* ------------------------------
+   1. Global styles
+-------------------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #2457d6;
+  --primary-dark: #1945b5;
+  --background: #f5f7fb;
+  --surface: #ffffff;
+  --text: #172033;
+  --muted: #687386;
+  --border: #e1e6ef;
+  --success: #16834a;
+  --success-bg: #eaf7ef;
+  --error: #c03935;
+  --error-bg: #fff0ef;
+  --warning: #986500;
+  --warning-bg: #fff7e5;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ------------------------------
+   2. Header
+-------------------------------- */
+
+.site-header {
+  height: 72px;
+  padding: 0 8%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: white;
+  border-radius: 9px;
+  font-size: 21px;
+}
+
+.header-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+/* ------------------------------
+   3. Main container and intro
+-------------------------------- */
+
+.main-container {
+  width: min(850px, 88%);
+  margin: 65px auto 55px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.intro h1 {
+  font-size: clamp(29px, 5vw, 43px);
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+  margin-bottom: 15px;
+}
+
+.intro-text {
+  max-width: 610px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ------------------------------
+   4. Checker card
+-------------------------------- */
+
+.checker-card {
+  background: var(--surface);
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(27, 45, 85, 0.05);
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.card-heading h2 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.card-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.input-label {
+  background: #edf2ff;
+  color: var(--primary);
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  white-space: nowrap;
+}
+
+.checker-card label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 155px;
+  padding: 16px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: #fcfdff;
+  color: var(--text);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.1);
+}
+
+textarea::placeholder {
+  color: #9aa4b5;
+}
+
+.input-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.example-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 19px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.text-button {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------
+   5. Buttons
+-------------------------------- */
+
+.action-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 43px;
+  padding: 0 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: white;
+  border: 1px solid var(--primary);
+}
+
+.primary-button:hover {
+  background: var(--primary-dark);
+}
+
+.secondary-button {
+  background: white;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+  background: #f5f7fb;
+  border-color: #bdc7d7;
+}
+
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.text-button:focus-visible {
+  outline: 3px solid rgba(36, 87, 214, 0.3);
+  outline-offset: 3px;
+}
+
+.input-error {
+  color: var(--error);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* ------------------------------
+   6. Results section
+-------------------------------- */
+
+.results-section {
+  margin-top: 40px;
+}
+
+.results-section[hidden] {
+  display: none;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.results-heading h2 {
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+
+.results-heading p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.results-list {
+  display: grid;
+  gap: 15px;
+}
+
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.result-number {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-valid {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-invalid {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.status-warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.result-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.detail-item {
+  padding: 11px 12px;
+  background: #f8f9fc;
+  border-radius: 7px;
+}
+
+.detail-label {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.detail-value {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.error-list {
+  margin-top: 14px;
+  padding: 12px 15px;
+  background: var(--error-bg);
+  border-radius: 7px;
+  color: #9e302b;
+  font-size: 12px;
+}
+
+.error-list ul {
+  padding-left: 18px;
+  margin-top: 5px;
+}
+
+/* ------------------------------
+   7. Disclaimer and footer
+-------------------------------- */
+
+.disclaimer {
+  margin-top: 25px;
+  padding: 17px 19px;
+  background: #eef3ff;
+  border: 1px solid #dce6ff;
+  border-radius: 8px;
+  color: #425477;
+  font-size: 12px;
+}
+
+.disclaimer strong {
+  color: #253f79;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 25px 15px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.site-footer p + p {
+  margin-top: 3px;
+}
+
+/* ------------------------------
+   8. Responsive design
+-------------------------------- */
+
+@media (max-width: 600px) {
+  .site-header {
+    height: 62px;
+    padding: 0 6%;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .header-tag {
+    font-size: 9px;
+  }
+
+  .main-container {
+    width: 90%;
+    margin: 40px auto;
+  }
+
+  .intro h1 {
+    font-size: 31px;
+  }
+
+  .intro-text {
+    font-size: 13px;
+  }
+
+  .checker-card {
+    padding: 21px;
+  }
+
+  .card-heading {
+    flex-direction: column;
+  }
+
+  .action-row {
+    flex-direction: column;
+  }
+
+  .action-row button {
+    width: 100%;
+  }
+
+  .results-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .result-details {
+    grid-template-columns: 1fr;
+  }
+
+  .result-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

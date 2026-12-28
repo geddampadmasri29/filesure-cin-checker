@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple tool to check the format and decode Indian CIN and LLPIN numbers.">
+  <title>FileSure | CIN & LLPIN Checker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="FileSure home">
+      <span class="brand-mark">F</span>
+      <span>FileSure</span>
+    </a>
+    <span class="header-tag">CIN & LLPIN CHECKER</span>
+  </header>
+
+  <main class="main-container">
+    <section class="intro">
+      <p class="eyebrow">INDIAN BUSINESS IDENTIFICATION</p>
+      <h1>Check your CIN & LLPIN numbers.</h1>
+      <p class="intro-text">
+        Enter one or more identification numbers. We’ll check their format,
+        identify errors and explain the information encoded in each number.
+      </p>
+    </section>
+
+    <section class="checker-card" aria-labelledby="checker-heading">
+      <div class="card-heading">
+        <div>
+          <h2 id="checker-heading">Enter identification numbers</h2>
+          <p>Enter one number per line. You can check multiple numbers together.</p>
+        </div>
+        <span class="input-label">BULK CHECK</span>
+      </div>
+
+      <label for="identifier-input">CIN / LLPIN numbers</label>
+
+      <textarea
+        id="identifier-input"
+        rows="7"
+        placeholder="Example:
+L17110MH1973PLC019786
+AAB-1234"
+        spellcheck="false"
+        autocomplete="off"
+        aria-describedby="input-help"
+      ></textarea>
+
+      <div class="input-footer">
+        <span id="input-help">Separate each number by pressing Enter.</span>
+        <span id="character-count">0 entries</span>
+      </div>
+
+      <div class="example-row">
+        <span>Not sure how to start?</span>
+        <button type="button" id="load-example" class="text-button">
+          Load sample numbers
+        </button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="check-button" class="primary-button">
+          Check numbers
+        </button>
+        <button type="button" id="clear-button" class="secondary-button">
+          Clear
+        </button>
+      </div>
+
+      <p id="input-error" class="input-error" role="alert"></p>
+    </section>
+
+    <section id="results-section" class="results-section" hidden>
+      <div class="results-heading">
+        <div>
+          <p class="eyebrow">VALIDATION REPORT</p>
+          <h2>Your results</h2>
+          <p id="results-summary"></p>
+        </div>
+
+        <button type="button" id="download-button" class="secondary-button">
+          Download CSV
+        </button>
+      </div>
+
+      <div id="results-list" class="results-list" aria-live="polite"></div>
+    </section>
+
+    <section class="disclaimer">
+      <strong>Please note:</strong>
+      This tool checks the structure and format of the entered numbers.
+      It does not connect to MCA records or confirm actual registration,
+      company existence or current registration status.
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FileSure CIN & LLPIN Checker</p>
+    <p>Built for simple and transparent identification-number checks.</p>
+  </footer>
+</body>
+</html>
